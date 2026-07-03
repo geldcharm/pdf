@@ -1,0 +1,14 @@
+# Local editor / tooling
+.claude/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies / logs (not used, but just in case)
+node_modules/
+npm-debug.log*
+*.log

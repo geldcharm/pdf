@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document → PDF Converter — ToolNest</title>
+  <meta name="description" content="Convert Word documents, Google Docs (.docx) and images to PDF in your browser. Free, private, no upload." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>" />
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+
+  <!-- Libraries (loaded from CDN — fine for GitHub Pages) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html" class="logo">🛠️ <span>ToolNest</span></a>
+      <nav>
+        <a href="../../index.html#tools">Tools</a>
+        <a href="index.html">PDF Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tool-page">
+    <div class="breadcrumb">
+      <a href="../../index.html">Home</a> / <a href="../../index.html#tools">Tools</a> / Document → PDF
+    </div>
+
+    <h1>📄 Document → PDF Converter</h1>
+    <p class="lead">
+      Drop in Word documents (<code>.docx</code>), Google Docs exported as <code>.docx</code>,
+      or images (JPG, PNG, WebP, GIF) and get a clean PDF. Everything happens in your browser —
+      nothing is uploaded.
+    </p>
+
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">⬆️</div>
+      <p><strong>Drag &amp; drop files here</strong></p>
+      <p class="dz-hint">or <span class="browse">browse your files</span></p>
+      <p class="dz-hint">Supported: .docx, .jpg, .png, .webp, .gif</p>
+      <input type="file" id="fileInput" multiple accept=".docx,image/*" hidden />
+    </div>
+
+    <ul class="file-list" id="fileList"></ul>
+
+    <div class="options" id="options" hidden>
+      <label>
+        Page size
+        <select id="pageSize">
+          <option value="a4">A4</option>
+          <option value="letter">Letter</option>
+        </select>
+      </label>
+      <label>
+        Image handling
+        <select id="imageMode">
+          <option value="combine">Combine all images → one PDF</option>
+          <option value="fit">Each image → its own PDF</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="convertBtn" disabled>Convert to PDF</button>
+      <button class="btn btn-ghost" id="clearBtn" disabled>Clear all</button>
+    </div>
+
+    <div class="status-bar" id="status"></div>
+
+    <div class="note">
+      <strong>Converting from Google Docs?</strong> Open your doc, choose
+      <em>File → Download → Microsoft Word (.docx)</em>, then drop that file here.
+      (Google Docs can also export PDF directly, but this keeps everything in one place.)
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with ❤️ — everything runs locally in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- Offscreen area used to render .docx HTML before capturing to PDF -->
+  <div id="render-area"></div>
+
+  <script src="converter.js"></script>
+</body>
+</html>
